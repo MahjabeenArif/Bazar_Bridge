@@ -1,0 +1,10 @@
+PRD-101|PRD-110|audio-pair
+PRD-101|PRD-104|wireless-bundle
+PRD-102|PRD-103|desk-setup
+PRD-102|PRD-105|workstation
+PRD-102|PRD-108|ergonomic-setup
+PRD-103|PRD-108|ergonomic-setup
+PRD-105|PRD-106|commute-kit
+PRD-106|PRD-109|laptop-care
+PRD-107|PRD-108|study-desk
+PRD-104|PRD-106|travel-gear

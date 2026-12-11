@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BazaarBridge — DSA-Powered Multi-Vendor Marketplace</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchTab('market')">
+        <span class="brand-logo">BB</span>
+        <div>
+          <div class="brand-name">BazaarBridge</div>
+          <div class="brand-sub">C++ DSA Multi-Vendor Marketplace</div>
+        </div>
+      </div>
+
+      <form class="search-bar" onsubmit="handleSearch(event)">
+        <input id="searchInput" type="text" placeholder="Search products or enter ID (e.g. PRD-101)..." />
+        <select id="searchMode" title="Backend Search Algorithm">
+          <option value="auto">Auto (Hash / Linear)</option>
+          <option value="hash">Hash Table O(1)</option>
+          <option value="binary">Binary Search O(log n)</option>
+          <option value="linear">Linear Search O(n)</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      <div class="header-actions">
+        <button id="dsaToggleBtn" class="btn btn-dsa" onclick="toggleDsaDrawer()">
+          DSA Details
+        </button>
+        <div id="authHeaderArea"></div>
+      </div>
+    </div>
+
+    <nav class="nav-strip">
+      <div class="nav-inner" id="navTabs"></div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- MARKETPLACE TAB -->
+    <section id="tab-market" class="tab-panel">
+      <div class="featured-banner" id="featuredBanner">
+        <div>
+          <span class="badge badge-accent">Circular Linked List Rotation</span>
+          <h2 id="featuredTitle">Featured Deal</h2>
+          <p id="featuredDesc">Loading featured marketplace deal from C++ CircularLinkedList...</p>
+          <div class="featured-meta">
+            <span class="price-big" id="featuredPrice"></span>
+            <button class="btn btn-light" onclick="viewFeaturedProduct()">View Item</button>
+            <button class="btn btn-outline-light" onclick="rotateFeatured()">Rotate Next (O(1))</button>
+          </div>
+        </div>
+        <div class="featured-cycle" id="featuredCycleInfo"></div>
+      </div>
+
+      <div class="market-layout">
+        <aside class="sidebar">
+          <div class="card">
+            <div class="card-header">
+              <h3>Categories</h3>
+              <span class="mini-tag">Tree + Recursion</span>
+            </div>
+            <ul id="categoryList" class="category-tree"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Active Coupons</h3>
+              <span class="mini-tag">Offers</span>
+            </div>
+            <div id="couponsBox" class="coupons-box"></div>
+          </div>
+        </aside>
+
+        <section class="catalogue-area">
+          <div class="toolbar card">
+            <div class="toolbar-left">
+              <strong id="resultCountLabel">Products</strong>
+            </div>
+            <div class="toolbar-controls">
+              <label>Sort By
+                <select id="sortBy" onchange="loadCatalogue()">
+                  <option value="popularity">Popularity</option>
+                  <option value="price">Price</option>
+                  <option value="rating">Rating</option>
+                  <option value="title">Title</option>
+                </select>
+              </label>
+              <label>Order
+                <select id="sortOrder" onchange="loadCatalogue()">
+                  <option value="desc">Descending</option>
+                  <option value="asc">Ascending</option>
+                </select>
+              </label>
+              <label>Algorithm
+                <select id="sortAlgo" onchange="loadCatalogue()">
+                  <option value="merge">Merge Sort O(n log n)</option>
+                  <option value="insertion">Insertion Sort O(n^2)</option>
+                  <option value="bubble">Bubble Sort O(n^2)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div id="productGrid" class="product-grid"></div>
+
+          <div id="recentSection" class="card recent-section hidden">
+            <div class="card-header">
+              <h3>Recently Viewed Products</h3>
+              <span class="mini-tag">Doubly Linked List</span>
+            </div>
+            <div id="recentGrid" class="recent-strip"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- BUYER CART & ORDERS TAB -->
+    <section id="tab-buyer" class="tab-panel hidden">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h3>Shopping Cart</h3>
+            <div class="row-gap">
+              <span class="mini-tag">DynamicArray + Stack Undo</span>
+              <button class="btn btn-secondary btn-sm" onclick="undoCart()">Undo Cart Action</button>
+            </div>
+          </div>
+          <div id="cartItemsBox"></div>
+          <div class="checkout-box">
+            <div class="form-row">
+              <input id="couponInput" type="text" placeholder="Coupon code (DARAZ10, FREE50, VIP20)" />
+              <button class="btn btn-secondary" onclick="loadCart()">Apply</button>
+            </div>
+            <div id="pricingSummary" class="pricing-summary"></div>
+            <div class="form-row">
+              <input id="shippingInput" type="text" placeholder="Shipping address (e.g. Hostel 4, GIKI Topi)" />
+              <button class="btn btn-primary" onclick="placeOrder()">Confirm Order</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Premium Rewards &amp; Lucky Draw</h3>
+            <span class="mini-tag" id="rewardPointsBadge">0 pts</span>
+          </div>
+          <p class="muted">Earn reward points on every checkout. Spend 25 points to spin for instant coupons or bonus points.</p>
+          <button class="btn btn-primary" onclick="spinRewards()">Spin Lucky Draw (25 pts)</button>
+          <div id="luckyDrawResult" class="notice-box hidden"></div>
+
+          <hr class="divider" />
+          <div class="card-header">
+            <h3>My Order History</h3>
+            <span class="mini-tag">Graph State Machine</span>
+          </div>
+          <div id="buyerOrdersBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELLER STUDIO TAB -->
+    <section id="tab-seller" class="tab-panel hidden">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h3>My Storefront &amp; Add Product</h3>
+            <span class="mini-tag">Seller Ownership Enforced</span>
+          </div>
+          <div id="shopProfileForm"></div>
+          <hr class="divider" />
+          <h4>List New Product</h4>
+          <form onsubmit="createSellerProduct(event)" class="stack-form">
+            <input id="spTitle" type="text" placeholder="Product title" required />
+            <textarea id="spDesc" rows="2" placeholder="Honest product description"></textarea>
+            <div class="grid-3">
+              <select id="spCat"></select>
+              <select id="spCond">
+                <option value="New">New</option>
+                <option value="Refurbished">Refurbished</option>
+              </select>
+              <label class="checkbox-inline"><input id="spFeat" type="checkbox" /> Featured</label>
+            </div>
+            <div class="grid-3">
+              <input id="spPrice" type="number" min="1" step="1" placeholder="Price (Rs.)" required />
+              <input id="spDisc" type="number" min="0" max="90" step="1" placeholder="Discount %" value="0" />
+              <input id="spStock" type="number" min="0" step="1" placeholder="Stock qty" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Publish Product</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Incoming Orders &amp; FIFO Queue</h3>
+            <button class="btn btn-primary btn-sm" onclick="processQueueOrder()">Process Next in Queue (FIFO)</button>
+          </div>
+          <div id="sellerQueueInfo" class="muted"></div>
+          <div id="sellerOrdersBox"></div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-header">
+          <h3>My Listed Products</h3>
+          <span class="mini-tag">Inventory Management</span>
+        </div>
+        <div id="sellerProductsBox"></div>
+      </div>
+    </section>
+
+    <!-- CHAT TAB -->
+    <section id="tab-chat" class="tab-panel hidden">
+      <div class="chat-layout card">
+        <div class="chat-sidebar">
+          <div class="card-header">
+            <h3>Conversations</h3>
+            <span class="mini-tag">HashTable</span>
+          </div>
+          <div id="convList"></div>
+        </div>
+        <div class="chat-main">
+          <div id="chatHeader" class="chat-header">Select a conversation</div>
+          <div id="chatMessages" class="chat-messages">
+            <p class="muted">Messages are stored in a custom SinglyLinkedList with O(1) tail append.</p>
+          </div>
+          <form class="chat-input-row" onsubmit="sendChatMessage(event)">
+            <input id="chatTextInput" type="text" placeholder="Type a message..." />
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN TAB -->
+    <section id="tab-admin" class="tab-panel hidden">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h3>Reports, Counterfeit &amp; Return Queue</h3>
+            <span class="mini-tag">Trust &amp; Safety</span>
+          </div>
+          <div id="adminReportsBox"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>User Accounts</h3>
+            <span class="mini-tag">Role Permissions</span>
+          </div>
+          <div id="adminUsersBox"></div>
+        </div>
+      </div>
+      <div class="card mt-16">
+        <div class="card-header">
+          <h3>Admin Action Audit Log</h3>
+          <span class="mini-tag">Persistent Trail</span>
+        </div>
+        <div id="adminAuditBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div id="productModal" class="modal hidden">
+    <div class="modal-card modal-lg">
+      <button class="modal-close" onclick="closeModal('productModal')">&times;</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+      <div class="auth-tabs">
+        <button class="btn btn-sm" onclick="setAuthMode('login')">Sign In</button>
+        <button class="btn btn-sm" onclick="setAuthMode('register')">Register</button>
+        <button class="btn btn-sm" onclick="setAuthMode('recover')">Forgot Password</button>
+      </div>
+      <div id="authFormBody"></div>
+      <div class="demo-bar">
+        <span class="muted">Quick Demo Logins:</span>
+        <button class="btn btn-secondary btn-sm" onclick="demoLogin('buyer@bazaar.pk','buyer123')">Buyer</button>
+        <button class="btn btn-secondary btn-sm" onclick="demoLogin('seller@bazaar.pk','seller123')">Seller</button>
+        <button class="btn btn-secondary btn-sm" onclick="demoLogin('admin@bazaar.pk','admin123')">Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DSA DETAILS DRAWER (SEPARATE VIVA VIEW) -->
+  <aside id="dsaDrawer" class="dsa-drawer hidden">
+    <div class="dsa-drawer-header">
+      <div>
+        <h3>DSA Live Inspector (Viva Panel)</h3>
+        <small>Real-time telemetry from C++ backend structures</small>
+      </div>
+      <button class="btn btn-sm btn-secondary" onclick="refreshDsaSnapshot()">Refresh</button>
+      <button class="modal-close-inline" onclick="toggleDsaDrawer()">&times;</button>
+    </div>
+    <div id="dsaDrawerBody" class="dsa-drawer-body"></div>
+  </aside>
+
+  <script src="/app.js"></script>
+</body>
+</html>

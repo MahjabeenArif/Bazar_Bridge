@@ -1,0 +1,7 @@
+CAT-ELEC|Electronics|CAT-ROOT
+CAT-AUDIO|Audio & Headphones|CAT-ELEC
+CAT-PERIPH|PC Peripherals|CAT-ELEC
+CAT-WEAR|Wearables|CAT-ELEC
+CAT-LIFE|Lifestyle & Bags|CAT-ROOT
+CAT-BAGS|Backpacks & Sleeves|CAT-LIFE
+CAT-HOME|Desk & Study|CAT-ROOT

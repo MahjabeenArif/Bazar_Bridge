@@ -1,0 +1,4 @@
+USR-B1|Ayesha Khan|buyer@bazaar.pk|5d55a5eeffc74491_70528d6ee7b55455|Favorite city?|d8d88eae6e183388_7aa4442842fa3e16|buyer|1|2026-12-01 09:00:00|120|PRD-103,PRD-101|
+USR-S1|Hamza Tariq|seller@bazaar.pk|49cf61818432573d_7aa45067fd5d7a75|First pet name?|c3fabe6fe087afe2_1938788c93c54624|seller|1|2026-12-01 09:05:00|SHP-1|1
+USR-S2|Zara Malik|zara@bazaar.pk|83d1fde4a1280714_4938ce02a2b6ebfc|Birth month?|add82a8273f1146b_1938788c93546583|seller|1|2026-12-01 09:10:00|SHP-2|1
+USR-A1|Platform Admin|admin@bazaar.pk|e9eaf0b9388347f1_70528d5fc31dbf97|Course code?|752fb1399d14e1b9_1938788c92a83865|admin|1|2026-12-01 08:30:00|3

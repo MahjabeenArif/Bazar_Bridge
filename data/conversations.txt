@@ -1,0 +1,3 @@
+CONV|CONV-1|USR-B1|USR-S1|PRD-102|0|0
+MSG|MSG-1|CONV-1|USR-B1|Ayesha Khan|Assalam-o-Alaikum, does the Kinetix keyboard support Mac layout?|2026-12-01 11:00:00
+MSG|MSG-2|CONV-1|USR-S1|Hamza Tariq|Wa-Alaikum-Assalam! Yes, it includes both Windows and Mac keycaps.|2026-12-01 11:04:00

@@ -1,0 +1,10 @@
+PRD-101|USR-S1|SHP-1|CAT-AUDIO|Aether ANC Wireless Headphones|Active noise cancellation, 40-hour battery, USB-C fast charging and crisp studio drivers.|New|14500|10|18|4.9|1|96|1|1
+PRD-102|USR-S1|SHP-1|CAT-PERIPH|Kinetix 75% Mechanical Keyboard|Hot-swappable tactile switches, aluminum frame, dual-mode Bluetooth and wired USB-C.|New|11800|5|12|4.7|0|88|1|1
+PRD-103|USR-S1|SHP-1|CAT-PERIPH|Precision Ergonomic Wireless Mouse|Silent optical switches, 4000 DPI sensor, rechargeable battery for long coding sessions.|New|4900|0|25|4.6|0|81|1|0
+PRD-104|USR-S1|SHP-1|CAT-WEAR|PulseFit AMOLED Smartwatch|1.43-inch AMOLED display, heart-rate tracking, 10-day battery and water resistance.|New|13200|15|9|4.5|0|79|1|1
+PRD-105|USR-S1|SHP-1|CAT-PERIPH|USB-C 8-in-1 Aluminum Hub|4K HDMI output, 100W PD pass-through, Gigabit Ethernet and SD card reader.|New|6200|0|20|4.4|0|67|1|0
+PRD-106|USR-S2|SHP-2|CAT-BAGS|Nomad Water-Resistant Laptop Backpack|Fits 16-inch laptops with padded compartment, hidden anti-theft pocket and USB port.|New|5800|10|15|4.8|0|92|1|1
+PRD-107|USR-S2|SHP-2|CAT-HOME|Minimalist LED Architect Desk Lamp|Stepless dimming, warm-to-daylight color modes, clamp mount and zero-flicker beam.|New|4300|0|14|4.5|0|64|1|0
+PRD-108|USR-S2|SHP-2|CAT-HOME|Foldable Aluminum Laptop Riser|6-angle ergonomic elevation, ventilated frame and non-slip silicone pads.|New|2950|0|30|4.7|0|74|1|0
+PRD-109|USR-S2|SHP-2|CAT-BAGS|Neoprene 15.6 Laptop Sleeve|Plush microfiber interior, water-repellent exterior and accessory pouch.|New|2100|0|22|4.3|0|52|1|0
+PRD-110|USR-S1|SHP-1|CAT-AUDIO|StudioCondenser USB Microphone|Cardioid pickup pattern, zero-latency headphone monitor and desktop boom stand.|Refurbished|8400|12|7|4.4|0|58|1|0

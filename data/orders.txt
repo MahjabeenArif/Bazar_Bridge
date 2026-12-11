@@ -1,0 +1,2 @@
+ORD-1001|USR-B1|Delivered|DARAZ10|13050|1305|250|11995|Hostel 4, GIKI Topi|2026-11-28 14:20:00|2026-11-30 18:10:00|Placed->Confirmed->Packed->Dispatched->Delivered|PRD-101,USR-S1,Aether ANC Wireless Headphones,1,13050
+ORD-1002|USR-B1|Placed||5220|0|250|5470|Academic Block, GIKI Topi|2026-12-01 10:15:00|2026-12-01 10:15:00|Placed|PRD-106,USR-S2,Nomad Water-Resistant Laptop Backpack,1,5220
